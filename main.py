@@ -19,6 +19,13 @@ LINE = (
 
 
 def main() -> None:
+    # Self-validation of the bounty gate: the entry must be exactly one
+    # line, 1-200 characters. Fail loudly instead of writing bad output.
+    if "\n" in LINE or not 1 <= len(LINE) <= 200:
+        raise SystemExit(
+            f"entry violates the one-line gate: {len(LINE)} chars, "
+            f"newlines={LINE.count(chr(10))}"
+        )
     output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
